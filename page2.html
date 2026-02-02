@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Heart 💗</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .letter {
+      background: rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    p {
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .sign {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 10px 22px;
+      border-radius: 20px;
+      border: none;
+      background: #ff3d68;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #secret {
+      display: none;
+      margin-top: 15px;
+      font-size: 15px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Hearts -->
+  <span class="heart" style="left:10%; animation-delay:0s;">❤️</span>
+  <span class="heart" style="left:30%; animation-delay:2s;">💖</span>
+  <span class="heart" style="left:50%; animation-delay:4s;">💕</span>
+  <span class="heart" style="left:70%; animation-delay:1s;">💗</span>
+  <span class="heart" style="left:90%; animation-delay:3s;">💞</span>
+
+  <div class="letter">
+    <h2>Hey jaanu ❤️</h2>
+
+    <p>
+      Since the day I met you,  
+      I love you so much from the core of my heart ❤️  
+      You mean everything to me —  
+      my peace, my comfort, my home 🏠  
+      <br><br>
+      Thank you so much for always choosing me 💗  
+      I love uhh the mosttt 🫂
+    </p>
+
+    <div class="sign">
+      ~ Yours one and only jaanuuu 😎
+    </div>
+
+    <button onclick="showSecret()">
+      Tap for a Secret ✨
+    </button>
+
+    <p id="secret">
+      No matter what the world brings,  
+      I’ll always choose you.  
+      Today. Tomorrow. Always. 💞
+    </p>
+
+    <button onclick="window.location.href='index.html'">
+      Go Back 💖
+    </button>
+  </div>
+
+  <script>
+    function showSecret() {
+      document.getElementById("secret").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
