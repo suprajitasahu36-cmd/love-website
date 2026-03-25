@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Begins</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #3a0ca3, #7209b7);
+    color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Decorative blobs */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    filter: blur(40px);
+    animation: float 10s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-40px); }
+    100% { transform: translateY(0px); }
+}
+
+.container {
+    z-index: 2;
+    max-width: 320px;
+}
+
+.message {
+    font-size: 22px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.timer {
+    font-size: 34px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.subtext {
+    font-size: 16px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Decorative elements -->
+<div class="blob" style="width:200px;height:200px;background:#ff4d6d;top:10%;left:20%;"></div>
+<div class="blob" style="width:150px;height:150px;background:#c77dff;bottom:15%;right:20%;animation-delay:2s;"></div>
+
+<div class="container">
+
+    <!-- YOUR MESSAGE -->
+    <div class="message">
+      To the cutest man of my life,
+        Can't wait to cheer your 24th birthday 🥳<br>
+        The countdown begins !!<br> Advance Happy Birthday Jaanu 💗<br>
+        I love you the most 🫶🫂
+    </div>
+
+    <div id="timer" class="timer"></div>
+
+    <div class="subtext"> My lil piggy gonna turn 24 soon 🐷💗</div>
+
+</div>
+
+<script>
+
+// 🎯 Set birthday midnight
+let targetDate = new Date("March 26, 2026 00:00:00").getTime();
+
+function updateCountdown() {
+    let now = new Date().getTime();
+    let distance = targetDate - now;
+
+    if (distance <= 0) {
+        document.getElementById("timer").innerHTML = "It's time 🎉";
+        return;
+    }
+
+    let hours = Math.floor(distance / (1000 * 60 * 60));
+    let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("timer").innerHTML =
+        hours + "h " + minutes + "m " + seconds + "s";
+}
+
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
